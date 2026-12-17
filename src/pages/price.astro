@@ -6,7 +6,7 @@ import { studioJsonLd } from '../lib/jsonld'
 
 const title = '料金｜スタジオ狼（STUDIO WOLF）大阪・日本橋の撮影スタジオ'
 const description =
-  'スタジオ狼の料金。シェアプランは平日1名1時間1,000円〜・最低2時間、貸切プランは平日1時間4,500円〜・最低1時間（深夜23時〜翌6時は25％増し）。全プラン商用利用OK・4ブース利用は追加料金なし。レンタル衣装は1着500円。'
+  'スタジオ狼の料金。シェアプランは平日1名1時間1,000円〜・最低2時間、貸切プランは平日1時間4,500円〜・最低1時間（深夜23時〜翌6時は25％増し）。全プラン商用利用OK・全7ブースの利用は追加料金なし。レンタル衣装は1着500円。'
 ---
 
 <BaseLayout title={title} description={description} path="/price" jsonLd={studioJsonLd}>
@@ -134,7 +134,7 @@ const description =
   th,
   td {
     padding: 10px 8px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    border-bottom: 1px solid var(--line);
     text-align: left;
     vertical-align: top;
   }
@@ -160,7 +160,7 @@ const description =
     #option tr {
       display: block;
       padding: 10px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      border-bottom: 1px solid var(--line);
     }
     #b2b th,
     #b2b td,

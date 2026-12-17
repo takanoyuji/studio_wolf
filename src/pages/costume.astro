@@ -36,8 +36,20 @@ const items = data.items as Costume[]
       </section>
 
       <h2 class="sub-title">衣装一覧</h2>
+      <figure class="costume-list glass">
+        <img
+          src="/costume-list.webp"
+          srcset="/costume-list-720.webp 720w, /costume-list.webp 1080w"
+          sizes="(min-width: 720px) 640px, calc(100vw - 32px)"
+          alt="レンタル衣装の一覧（1着500円・ブランドコスチューム）。メイド風・ナース風の衣装、ゴシックドレス、ネコ耳やうさ耳の衣装、男装用の衣装など、番号付きの衣装の写真が並んでいます。"
+          width="1080"
+          height="1350"
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
       {
-        items.length > 0 ? (
+        items.length > 0 && (
           <ul class="costume-grid">
             {items.map((c) => (
               <li class="costume glass">
@@ -52,8 +64,6 @@ const items = data.items as Costume[]
               </li>
             ))}
           </ul>
-        ) : (
-          <div class="placeholder empty glass">衣装一覧は準備中です</div>
         )
       }
 
@@ -169,10 +179,16 @@ const items = data.items as Costume[]
     color: var(--fg-muted);
   }
 
-  .empty {
+  .costume-list {
     max-width: 640px;
-    margin: 0 auto;
-    height: 200px;
+    margin: 0 auto 24px;
+    padding: 8px;
+  }
+
+  .costume-list img {
+    width: 100%;
+    height: auto;
+    border-radius: 0.6rem;
   }
 
   .page-actions {

@@ -1,4 +1,4 @@
 {
-  "_note": "全衣装を載せる。photo は public/ からのパス。dansou は男装用なら true。items が空のあいだは「衣装一覧は準備中」を表示する",
+  "_note": "衣装一覧は画像 public/costume-list.webp（1080×1350）を costume.astro で表示する（2026-12-17 峰村・透）。ここの items は、1着ずつのカード（写真・名前・サイズ）を画像の下に足したいときだけ使う。photo は public/ からのパス。dansou は男装用なら true",
   "items": []
 }

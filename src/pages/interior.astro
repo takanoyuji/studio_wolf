@@ -5,7 +5,7 @@ import { studioJsonLd } from '../lib/jsonld'
 
 const title = '内装・ブース｜スタジオ狼（STUDIO WOLF）大阪・日本橋の撮影スタジオ'
 const description =
-  'スタジオ狼の内装。韓国セルフ撮影・バレエコア・男装向け・宇宙の4ブースを、1回のご予約ですべて追加料金なしで使えます。季節限定セットと設備の一覧も掲載。'
+  'スタジオ狼の内装。韓国セルフ撮影・バレエコア・男装向け・宇宙など全7ブースを、1回のご予約ですべて追加料金なしで使えます。季節限定セットと設備の一覧も掲載。'
 
 // ブース（名前・広さ・写真）は予約アプリの管理画面で変える。nginx の SSI が /_site/booths を差し込む
 // （deploy は oshiplus-pay の deploy/nginx/studio-wolf-reserve.conf）。読めないときは stub を出す
@@ -19,7 +19,7 @@ const boothsSsi =
     <div class="section-inner">
       <p class="page-en">INTERIOR</p>
       <h1 class="section-title gradient-text">内装・ブース</h1>
-      <p class="section-sub">1回のご予約で、すべてのブースを追加料金なしで使えます</p>
+      <p class="section-sub">1回のご予約で、全7ブースを追加料金なしで使えます</p>
 
       <div class="booths">
         <Fragment set:html={boothsSsi} />

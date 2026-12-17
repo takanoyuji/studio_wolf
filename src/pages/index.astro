@@ -16,7 +16,7 @@ const menu = [
 const features = [
   { head: '24時間', body: '貸切もシェアも、深夜・早朝まで予約できます' },
   { head: '商用利用OK', body: '全プラン追加料金なし（クレジット表記をお願いします）' },
-  { head: '4ブース', body: '1回の予約で4つのブースをすべて使えます' },
+  { head: '全7ブース', body: '1回の予約で7つのブースをすべて使えます' },
   { head: 'レンタル衣装', body: '1着500円。前日までの予約で無人のご利用でも借りられます' },
 ]
 
@@ -28,7 +28,6 @@ const gallery = [1, 2, 3, 4, 5, 6].map((n) => ({ img: `/media/gallery-${n}`, alt
   <main>
     <!-- HERO -->
     <section class="hero star-bg">
-      <div class="stars" aria-hidden="true"></div>
       <div class="hero-inner">
         <img src="/logo.png" alt="スタジオ狼（STUDIO WOLF）ロゴ" class="hero-logo" width="260" height="197" fetchpriority="high" />
         <p class="hero-eyebrow">OSAKA NIPPONBASHI PHOTO STUDIO</p>
@@ -128,7 +127,7 @@ const gallery = [1, 2, 3, 4, 5, 6].map((n) => ({ img: `/media/gallery-${n}`, alt
             <span>原則無人でのご利用です</span>
           </a>
         </div>
-        <p class="reserve-note">スタッフの対応時間は日によって異なります。有人でのご利用をご希望の方は、事前に公式LINEでご確認ください。<br />スペースマーケット・インスタベースからのご予約は、各サイトに掲載されている料金・利用条件が適用されます。</p>
+        <p class="reserve-note glass">スタッフの対応時間は日によって異なります。有人でのご利用をご希望の方は、事前に公式LINEでご確認ください。<br />スペースマーケット・インスタベースからのご予約は、各サイトに掲載されている料金・利用条件が適用されます。</p>
       </div>
     </section>
 
@@ -136,12 +135,14 @@ const gallery = [1, 2, 3, 4, 5, 6].map((n) => ({ img: `/media/gallery-${n}`, alt
     <section class="section" id="about">
       <div class="section-inner about">
         <h2 class="section-title gradient-text">ABOUT</h2>
+        <div class="about-text glass">
         <p>
           男装コンカフェ「星狼」の運営チームがつくった撮影スタジオです。コスプレ・宣材・SNS用の写真や動画を、24時間いつでも撮れます。
         </p>
         <p>
-          韓国セルフ撮影・バレエコア・男装向け・宇宙の4つのブースを、1回のご予約ですべてお使いいただけます。撮った写真や動画は、全プラン追加料金なしで商用利用できます。
+          韓国セルフ撮影・バレエコア・男装向け・宇宙など全7ブースを、1回のご予約ですべてお使いいただけます。撮った写真や動画は、全プラン追加料金なしで商用利用できます。
         </p>
+        </div>
         <ul class="gallery">
           {
             gallery.map((g) => (
@@ -165,7 +166,7 @@ const gallery = [1, 2, 3, 4, 5, 6].map((n) => ({ img: `/media/gallery-${n}`, alt
             title="スタジオ狼（STUDIO WOLF）の地図"
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade"></iframe>
-          <div class="access-text">
+          <div class="access-text glass">
             <p>{site.address.full}</p>
             <ul>
               {site.access.map((a) => <li>{a}</li>)}
@@ -187,28 +188,6 @@ const gallery = [1, 2, 3, 4, 5, 6].map((n) => ({ img: `/media/gallery-${n}`, alt
     justify-content: center;
     padding: calc(var(--header-h) + 32px) 16px 48px;
     overflow: hidden;
-    background: radial-gradient(ellipse at 50% 0%, var(--night-700) 0%, var(--night-900) 40%, var(--night-950) 100%);
-  }
-
-  .stars {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background-image:
-      radial-gradient(1.5px 1.5px at 10% 20%, rgba(255, 255, 255, 0.8), transparent),
-      radial-gradient(1px 1px at 25% 70%, rgba(255, 255, 255, 0.6), transparent),
-      radial-gradient(2px 2px at 40% 35%, rgba(255, 255, 255, 0.5), transparent),
-      radial-gradient(1px 1px at 55% 85%, rgba(255, 255, 255, 0.7), transparent),
-      radial-gradient(1.5px 1.5px at 70% 15%, rgba(255, 255, 255, 0.6), transparent),
-      radial-gradient(1px 1px at 85% 55%, rgba(255, 255, 255, 0.8), transparent),
-      radial-gradient(2px 2px at 92% 80%, rgba(255, 255, 255, 0.4), transparent),
-      radial-gradient(1px 1px at 5% 90%, rgba(255, 255, 255, 0.6), transparent);
-    animation: twinkle 4s ease-in-out infinite alternate;
-  }
-
-  @keyframes twinkle {
-    from { opacity: 0.5; }
-    to { opacity: 1; }
   }
 
   .hero-inner {
@@ -220,12 +199,16 @@ const gallery = [1, 2, 3, 4, 5, 6].map((n) => ({ img: `/media/gallery-${n}`, alt
     gap: 16px;
     max-width: 560px;
     width: 100%;
+    padding: 28px 20px;
+    border-radius: 1.5rem;
+    background: rgba(255, 255, 255, 0.6);
+    box-shadow: 0 8px 32px rgba(190, 24, 93, 0.1);
   }
 
   .hero-logo {
     width: min(260px, 70vw);
     height: auto;
-    filter: drop-shadow(0 0 24px rgba(192, 38, 211, 0.55));
+    filter: drop-shadow(0 4px 16px rgba(190, 24, 93, 0.25));
   }
 
   .hero-eyebrow {
@@ -284,7 +267,6 @@ const gallery = [1, 2, 3, 4, 5, 6].map((n) => ({ img: `/media/gallery-${n}`, alt
   /* 特徴 */
   .features {
     padding: 0 16px 24px;
-    background: var(--night-950);
   }
 
   .feature-list {
@@ -345,7 +327,7 @@ const gallery = [1, 2, 3, 4, 5, 6].map((n) => ({ img: `/media/gallery-${n}`, alt
   .menu-thumb {
     position: relative;
     aspect-ratio: 3 / 4;
-    background: var(--night-900);
+    background: #f9d3e4;
   }
 
   .menu-thumb img,
@@ -364,14 +346,14 @@ const gallery = [1, 2, 3, 4, 5, 6].map((n) => ({ img: `/media/gallery-${n}`, alt
 
   .menu-icon i {
     font-size: clamp(2.2rem, 10vw, 4rem);
-    color: rgba(240, 234, 250, 0.35);
+    color: rgba(162, 28, 175, 0.35);
     margin-bottom: 30%;
   }
 
   .menu-shade {
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, rgba(6, 4, 15, 0.9), transparent 60%);
+    background: linear-gradient(to top, rgba(43, 22, 49, 0.88), transparent 62%);
   }
 
   .menu-label {
@@ -383,12 +365,13 @@ const gallery = [1, 2, 3, 4, 5, 6].map((n) => ({ img: `/media/gallery-${n}`, alt
     display: flex;
     flex-direction: column;
     line-height: 1.35;
+    color: #fff;
   }
 
   .menu-en {
     font-size: 0.62rem;
     letter-spacing: 0.15em;
-    color: var(--star-300);
+    color: #fde68a;
   }
 
   .menu-title {
@@ -397,13 +380,14 @@ const gallery = [1, 2, 3, 4, 5, 6].map((n) => ({ img: `/media/gallery-${n}`, alt
   }
 
   .menu-card:hover .menu-title {
-    color: var(--neon-purple);
+    color: #fbcfe8;
   }
 
   .menu-sub {
     font-size: clamp(0.62rem, 2.6vw, 0.78rem);
     color: var(--fg-muted);
     margin-top: 2px;
+    color: rgba(255, 255, 255, 0.85);
   }
 
   /* RESERVE */
@@ -427,6 +411,11 @@ const gallery = [1, 2, 3, 4, 5, 6].map((n) => ({ img: `/media/gallery-${n}`, alt
     font-weight: 700;
     padding: 2px 14px;
     border-radius: 9999px;
+  }
+
+  .reserve-main .reserve-badge {
+    color: #fff;
+    margin: 0;
   }
 
   .reserve-main h3 {
@@ -494,21 +483,30 @@ const gallery = [1, 2, 3, 4, 5, 6].map((n) => ({ img: `/media/gallery-${n}`, alt
 
   .reserve-site span {
     font-size: 0.72rem;
-    color: var(--fg-faint);
+    color: var(--fg-muted);
   }
 
   .reserve-note {
     max-width: 560px;
     margin: 16px auto 0;
+    padding: 14px 16px;
     font-size: 0.82rem;
     color: var(--fg-muted);
   }
 
   /* ABOUT */
-  .about > p {
-    max-width: 640px;
-    margin: 0 auto 16px;
+  .about-text {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+
+  .about-text p {
     color: var(--fg-muted);
+  }
+
+  .about-text p + p {
+    margin-top: 12px;
   }
 
   .gallery {
@@ -538,6 +536,10 @@ const gallery = [1, 2, 3, 4, 5, 6].map((n) => ({ img: `/media/gallery-${n}`, alt
     height: 320px;
     border: 0;
     border-radius: 1rem;
+  }
+
+  .access-text {
+    padding: 20px;
   }
 
   .access-text ul {
