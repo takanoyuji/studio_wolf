@@ -1,4 +1,4 @@
 {
-  "_note": "衣装一覧は画像 public/costume-list.webp（1080×1350）を costume.astro で表示する（2026-12-17 峰村・透）。ここの items は、1着ずつのカード（写真・名前・サイズ）を画像の下に足したいときだけ使う。photo は public/ からのパス。dansou は男装用なら true",
+  "_note": "使わなくなった（2026-12-19）。1着ずつのカードは予約アプリ（oshiplus-pay）の管理画面「衣装」で登録し、/costume/cards に nginx の SSI（/_site/costumes）で差し込む。一覧の画像は public/costume-list.webp のまま /costume に出す",
   "items": []
 }

@@ -1,15 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro'
 import site from '../data/site.json'
-import data from '../data/costumes.json'
+import CostumeTabs from '../components/CostumeTabs.astro'
 import { studioJsonLd } from '../lib/jsonld'
 
 const title = 'レンタル衣装｜スタジオ狼（STUDIO WOLF）大阪・日本橋の撮影スタジオ'
 const description =
   'スタジオ狼のレンタル衣装。1着500円（税込）。マリームーンの衣装や男装用の衣装もあります。17:00〜23:00は当日貸出可、それ以外の時間は前日までに公式LINEでお申し込みください。'
-
-type Costume = { name: string; photo: string; size: string; dansou: boolean }
-const items = data.items as Costume[]
 ---
 
 <BaseLayout title={title} description={description} path="/costume" jsonLd={studioJsonLd}>
@@ -17,6 +14,7 @@ const items = data.items as Costume[]
     <div class="section-inner">
       <p class="page-en">COSTUME</p>
       <h1 class="section-title gradient-text">レンタル衣装</h1>
+      <CostumeTabs current="list" />
 
       <section class="rules glass">
         <dl>
@@ -29,7 +27,7 @@ const items = data.items as Costume[]
           <li>レンタルをご希望の方のみ料金がかかります。1着目から1着500円で、2着目以降も追加でお借りいただけます。料金は1着ごとで、利用時間によって変わりません。</li>
           <li>17:00〜23:00は、当日のお申し込みでも貸出できます。</li>
           <li>それ以外の時間にご利用の方は、利用日の前日までに公式LINEでお借りしたい衣装をお知らせください。ご予約いただいた衣装はスタジオ内にご用意します（無人でのご利用も可）。</li>
-          <li>無人でのご利用で衣装を事前予約された方は、衣装代もスタジオ利用料金とまとめて事前にお支払いいただきます。当サイトのWeb予約では、予約画面で着数を選ぶと一緒にお支払いできます。</li>
+          <li>無人でのご利用で衣装を事前予約された方は、衣装代もスタジオ利用料金とまとめて事前にお支払いいただきます。当サイトのWeb予約では、予約画面で衣装を番号で選ぶと一緒にお支払いできます（1名2着まで）。</li>
           <li>スペースマーケット・インスタベースからご予約の方も、公式LINEでお申し込みいただければお貸しできます。</li>
           <li>飲食の際は衣装を汚さないようご注意ください。</li>
         </ul>
@@ -48,24 +46,7 @@ const items = data.items as Costume[]
           decoding="async"
         />
       </figure>
-      {
-        items.length > 0 && (
-          <ul class="costume-grid">
-            {items.map((c) => (
-              <li class="costume glass">
-                <div class="costume-photo">
-                  <img src={c.photo} alt={c.name} width="600" height="800" loading="lazy" />
-                  {c.dansou && <span class="tag">男装</span>}
-                </div>
-                <div class="costume-body">
-                  <p class="costume-name">{c.name}</p>
-                  <p class="costume-size">サイズ：{c.size}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        )
-      }
+      <p class="cards-link"><a href="/costume/cards">1着ずつ写真・サイズを見る →</a></p>
 
       <div class="page-actions">
         <a href={site.links.line} class="btn-line" target="_blank" rel="noopener noreferrer">
@@ -125,58 +106,14 @@ const items = data.items as Costume[]
     margin: 48px 0 20px;
   }
 
-  .costume-grid {
-    list-style: none;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-  }
-
-  @media (min-width: 768px) {
-    .costume-grid {
-      grid-template-columns: repeat(4, 1fr);
-    }
-  }
-
-  .costume {
-    overflow: hidden;
-  }
-
-  .costume-photo {
-    position: relative;
-    aspect-ratio: 3 / 4;
-  }
-
-  .costume-photo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .tag {
-    position: absolute;
-    top: 8px;
-    left: 8px;
-    background: var(--neon-violet);
-    font-size: 0.7rem;
+  .cards-link {
+    text-align: center;
     font-weight: 700;
-    padding: 2px 10px;
-    border-radius: 9999px;
   }
 
-  .costume-body {
-    padding: 10px 12px 12px;
-  }
-
-  .costume-name {
-    font-weight: 700;
-    font-size: 0.9rem;
-    line-height: 1.4;
-  }
-
-  .costume-size {
-    font-size: 0.78rem;
-    color: var(--fg-muted);
+  .cards-link a {
+    color: var(--neon-violet);
+    text-decoration: underline;
   }
 
   .costume-list {

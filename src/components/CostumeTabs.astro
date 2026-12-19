@@ -1,0 +1,45 @@
+---
+// 衣装のページの切り替え（一覧の画像 / 1着ずつのカード）。2026-12-19 峰村「衣装カードを見られる新しいタブ」
+interface Props {
+  current: 'list' | 'cards'
+}
+const { current } = Astro.props
+const tabs = [
+  { key: 'list', href: '/costume', label: '料金と一覧' },
+  { key: 'cards', href: '/costume/cards', label: '1着ずつ見る' },
+] as const
+---
+
+<nav class="costume-tabs" aria-label="衣装のページ">
+  {
+    tabs.map((t) => (
+      <a href={t.href} class:list={['costume-tab', { active: t.key === current }]} aria-current={t.key === current ? 'page' : undefined}>
+        {t.label}
+      </a>
+    ))
+  }
+</nav>
+
+<style>
+  .costume-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 20px auto 0;
+  }
+
+  .costume-tab {
+    padding: 8px 20px;
+    border-radius: 9999px;
+    border: 1px solid var(--neon-violet);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--neon-violet);
+    background: rgba(255, 255, 255, 0.7);
+  }
+
+  .costume-tab.active {
+    background: linear-gradient(135deg, var(--neon-violet), var(--neon-purple));
+    color: #fff;
+  }
+</style>
